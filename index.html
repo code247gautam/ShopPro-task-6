@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumière | Premium Product Catalog</title>
+    <meta name="description" content="Discover premium products at Lumière.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <i class="fas fa-shopping-bag"></i> ShopHub
+            </a>
+            
+            <div class="search-container">
+                <i class="fa-solid fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search for products...">
+            </div>
+
+            <div class="nav-actions">
+                <button id="cartBtn" class="cart-btn" aria-label="Open Cart">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span id="cartBadge" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <!-- Categories populated via JS -->
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sortSelect">Sort By</label>
+                    <select id="sortSelect">
+                        <option value="default">Default</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sidebar-section admin-section">
+                <h3>Admin Panel</h3>
+                <form id="addProductForm" class="admin-form">
+                    <div class="form-group">
+                        <input type="text" id="addTitle" placeholder="Product Title" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="addPrice" placeholder="Price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="addCategory" required>
+                            <option value="" disabled selected>Select Category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="jewelery">Jewelery</option>
+                            <option value="men's clothing">Men's Clothing</option>
+                            <option value="women's clothing">Women's Clothing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="url" id="addImage" placeholder="Image URL">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" id="addSubmitBtn">Add Product</button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Product Content -->
+        <section class="content-area">
+            <div id="errorContainer" class="error-container hidden">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <p id="errorMessage">Failed to load products. Please try again.</p>
+                <button id="retryBtn" class="btn btn-outline">Retry</button>
+            </div>
+
+            <div id="loadingContainer" class="grid-container">
+                <!-- Skeleton cards added by JS -->
+            </div>
+
+            <div id="productsGrid" class="grid-container hidden">
+                <!-- Products rendered via JS -->
+            </div>
+            
+            <div id="emptyState" class="empty-state hidden">
+                <i class="fa-solid fa-box-open"></i>
+                <p>No products found matching your criteria.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay hidden">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button id="closeCartBtn" class="close-btn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items rendered here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotalPrice">₹0.00</span>
+                </div>
+                <button class="btn btn-primary w-100">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Delete Product?</h3>
+            <p>Are you sure you want to delete this product? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelDeleteBtn" class="btn btn-outline">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/index.js"></script>
+</body>
+</html>
